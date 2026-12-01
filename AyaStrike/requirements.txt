@@ -1,0 +1,35 @@
+# Aya Suite dependencies.
+#
+# The suite runs with ZERO third-party packages for its core workflow
+# (Tkinter ships with the standard python.org Windows installer, and the
+# scanner/scope/audit/report engines use only the standard library +
+# reportlab for PDF). The packages below unlock extra capability and are
+# recommended for real engagements.
+
+# --- Recommended ---
+requests>=2.28           # richer HTTP for recon/web modules (urllib fallback exists)
+reportlab>=3.6           # PDF report export (HTML/CSV work without it)
+
+# --- Optional (enable specific modules) ---
+dnspython>=2.3           # full DNS record types + AXFR zone-transfer checks
+paramiko>=3.0            # SSH credential testing (gated module)
+msgpack>=1.0             # faster Metasploit RPC (a pure-Python fallback is bundled)
+cryptography>=40.0       # extended certificate parsing in the SSL/TLS audit
+psutil>=5.9              # richer interface/VLAN/VPN discovery (falls back to OS tools)
+scapy>=2.5               # Layer-2 VLAN discovery + DTP (needs admin/root)
+
+# --- External CLI tools (NOT installed by pip) ---
+# The 🧰 Toolkit tab drives these; each tool has a ⬇ Install button (uses your
+# OS package manager: apt / pacman / brew / winget / pip) and an ℹ Install help
+# button. AyaStrike does not bundle any of them — it runs your own install.
+#
+#   Recon ............. nmap, amass, shodan (pip), maltego
+#   Web App Testing ... sqlmap, nikto, ffuf, nuclei, burpsuite, zaproxy (ZAP)
+#   Network Analysis .. tcpdump, snort, bettercap, openvas/gvm
+#   Passwords ......... hashcat, john, hydra, crackmapexec/netexec, mimikatz (Win)
+#   Exploitation ...... metasploit-framework, impacket, bloodhound, set, cobaltstrike
+#   Wireless .......... aircrack-ng, kismet
+#   Forensics ......... autopsy, ossec
+#
+# Ollama           https://ollama.com           local AI for the reporting layer
+# Metasploit RPC   msfrpcd -U msf -P <pw> -p 55553   (for the Exploitation tab)
